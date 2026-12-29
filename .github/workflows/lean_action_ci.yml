@@ -1,0 +1,21 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+      # Builds the library and the axiom audit, using the
+      # Mathlib cache.
+      - uses: leanprover/lean-action@v1
+      - name: No unfinished proof or escape hatch; root imports every module
+        run: scripts/audit.sh

@@ -1,0 +1,22 @@
+name = "lean-rigid-body-dynamics"
+version = "0.1.0"
+defaultTargets = ["LeanRigidBodyDynamics"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "LeanRigidBodyDynamics"
+globs = ["LeanRigidBodyDynamics.*"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[require]]
+name = "lean-computational-geometry"
+git = "https://github.com/yuiseki/LeanComputationalGeometry.git"
+rev = "f3eb24d420abde52a5a5d3468732d8ef6b289283"
