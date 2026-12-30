@@ -57,6 +57,18 @@ p' = v      m v' = m g + R f      R' = R [ω]×      J ω' = τ - ω × J ω
 | From the local to the global error of a one-step method | `global_error_le` |
 | Euler's method converges with first order | `euler_converges` |
 
+## Motors with limits
+
+| Result | Name |
+|---|---|
+| Torques are possible with some thrust iff the motors' parts differ by at most the limit | `exists_thrust_iff`, `exists_thrust_iff_roll_pitch` |
+| Cutting motors off gives other torques than asked | `clip_counterexample` |
+| A mixer where yaw and thrust give way: when it keeps to the limits, when it gives what was asked | `priority_le_top_iff`, `priority_nonneg_iff`, `priority_eq_iff`, `yawScale_eq_one_iff` |
+| Raising the thrust keeps to both limits | `raised_feasible` |
+| Lower voltage, centre of mass off the middle | `battery_counterexample`, `offset_feasible_iff` |
+
+`audit/probe_mixer.py` runs the mixer of a real vehicle on such inputs; see `docs/IMPLEMENTATION_AUDIT.md` of LeanStateEstimation.
+
 ## What is not claimed
 
 - The body is a finite set of point masses. Continuous mass distributions are
