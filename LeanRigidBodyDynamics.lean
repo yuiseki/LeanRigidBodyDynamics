@@ -4,3 +4,4 @@ import LeanRigidBodyDynamics.Inertia
 import LeanRigidBodyDynamics.Dynamics
 import LeanRigidBodyDynamics.Integration
 import LeanRigidBodyDynamics.Mixer
+import LeanRigidBodyDynamics.Allocation

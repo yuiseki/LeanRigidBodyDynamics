@@ -65,6 +65,9 @@ p' = v      m v' = m g + R f      R' = R [ω]×      J ω' = τ - ω × J ω
 | Cutting motors off gives other torques than asked | `clip_counterexample` |
 | A mixer where yaw and thrust give way: when it keeps to the limits, when it gives what was asked | `priority_le_top_iff`, `priority_nonneg_iff`, `priority_eq_iff`, `yawScale_eq_one_iff` |
 | Raising the thrust keeps to both limits | `raised_feasible` |
+| It does so with the smallest change of the thrust, and by how much | `raised_optimal`, `raised_error_eq` |
+| The largest share of all torques, or of the yaw alone with roll and pitch kept whole | `scale_optimal`, `yawShare_isGreatest` |
+| How far off every way of driving the motors must be, and one that comes that close | `error_ge`, `clip_error_le` |
 | Lower voltage, centre of mass off the middle | `battery_counterexample`, `offset_feasible_iff` |
 
 `audit/probe_mixer.py` runs the mixer of a real vehicle on such inputs; see `docs/IMPLEMENTATION_AUDIT.md` of LeanStateEstimation.
